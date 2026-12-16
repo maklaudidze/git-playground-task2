@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert");
 
-const { matches } = require("../lib/store");
+const { matches, contains } = require("../lib/store");
 
 const notes = [
   { id: 1, text: "buy milk" },
@@ -10,12 +10,12 @@ const notes = [
 ];
 
 test("search finds every note that contains the term", () => {
-  const result = matches(notes, "milk");
+  const result = contains(notes, "milk");
   assert.strictEqual(result.length, 2);
 });
 
 test("search finds a single containing note", () => {
-  const result = matches(notes, "bank");
+  const result = contains(notes, "bank");
   assert.strictEqual(result.length, 1);
   assert.strictEqual(result[0].id, 2);
 });
